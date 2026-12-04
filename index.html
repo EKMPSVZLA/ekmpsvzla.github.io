@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Ernesto Campos</title>
+<meta name="description" content="Ernesto Gabriel Campos Pérez, Engenheiro Civil em São Paulo. Rodovias, pavimentação, túneis e BIM, com obras na Venezuela, no Peru e no Brasil desde 2008.">
+<meta property="og:title" content="Ernesto Campos · Engenheiro Civil">
+<meta property="og:description" content="Rodovias, pavimentação, túneis e BIM. Obras na Venezuela, no Peru e no Brasil desde 2008.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6b45'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EEC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: hero escuro com eixo viário da carreira (estacas por ano); corpo em seções numeradas como pranchas; tipografia da família Barlow, desenhada a partir das placas de rodovia */
+:root{
+  --paper:#eef0ec;
+  --sheet:#fbfcfa;
+  --ink:#121816;
+  --muted:#5a6661;
+  --line:#d4d9d4;
+  --sign:#0d6b45;
+  --signal:#f2b705;
+  --hero:#0e1214;
+  --hero-ink:#e9ece8;
+  --hero-muted:#8d9894;
+  --display:"Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body:"Barlow", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1211; --sheet:#141b19; --ink:#e5ebe7; --muted:#95a39c; --line:#26312d;
+    --sign:#2f9b6c; --signal:#f2c230; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1211; --sheet:#141b19; --ink:#e5ebe7; --muted:#95a39c; --line:#26312d;
+  --sign:#2f9b6c; --signal:#f2c230; color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--sign)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--hero);color:var(--hero-ink);color-scheme:dark;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.topbar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}
+.topbar a{color:var(--hero-muted);text-decoration:none}
+.topbar a:hover{color:var(--hero-ink)}
+.hero-main{position:relative;padding:28px 0 0;display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:end}
+.portrait{position:relative;margin:0;aspect-ratio:1;max-width:280px}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.03)}
+.portrait::before,.portrait::after{content:"";position:absolute;width:22px;height:22px;border-color:var(--signal);border-style:solid;pointer-events:none}
+.portrait::before{top:-8px;left:-8px;border-width:2px 0 0 2px}
+.portrait::after{bottom:-8px;right:-8px;border-width:0 2px 2px 0}
+.portrait figcaption{position:absolute;left:0;bottom:-26px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
+.hero h1{margin:0;font:700 clamp(56px,10.5vw,138px)/.86 var(--display);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+.hero h1 .l2{color:transparent;-webkit-text-stroke:1.5px var(--hero-ink)}
+.tagline{margin:22px 0 0;font:500 clamp(19px,2.2vw,24px)/1.35 var(--body);max-width:44ch;color:var(--hero-ink)}
+.tagline b{color:var(--signal);font-weight:600}
+.regs{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font:500 12.5px/1.4 var(--mono);color:var(--hero-muted);font-variant-numeric:tabular-nums}
+.regs span b{color:var(--hero-ink);font-weight:500}
+
+.align{position:relative;margin:30px 0 0;height:230px}
+.align canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+
+.hero-foot{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end;padding:8px 0 40px}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2b3533}
+.fig{padding:16px 14px 0 0;position:relative}
+.fig::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:3px;background:var(--signal)}
+.fig b{display:block;white-space:nowrap;font:700 46px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--hero-ink)}
+.fig span{display:block;margin-top:6px;font:500 11.5px/1.4 var(--mono);color:var(--hero-muted)}
+.plates{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+
+/* placa de sinalização: fundo verde, filete branco interno */
+.plate{--pl:var(--sign);display:inline-flex;flex-direction:column;gap:2px;padding:11px 18px 12px;border-radius:7px;background:#0d6b45;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 3px #0d6b45,inset 0 0 0 5px #fff;font:600 19px/1.1 var(--display);letter-spacing:.01em;transition:transform .15s ease}
+.plate:hover{transform:translateY(-2px)}
+.plate-k{font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+
+/* ---------- SEÇÕES ---------- */
+main{padding:24px 0 40px}
+.sec{padding:64px 0 8px}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;margin-bottom:30px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sec-n{font:500 13px/1 var(--mono);color:var(--sign);grid-row:span 2;padding-top:10px}
+.sec-head h2{margin:0;font:700 clamp(34px,4.6vw,52px)/1 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.sec-head p{margin:0;color:var(--muted);max-width:70ch}
+
+.profile{display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+.profile p{margin:0 0 14px;font-size:19px;max-width:62ch}
+.facts{display:grid;gap:0;border-top:1px solid var(--line);align-self:start}
+.fact{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.fact .k{font:500 11.5px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.fact .v{font-weight:500}
+
+
+/* mapa */
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--hero);color:var(--hero-ink);color-scheme:dark}
+.map-wrap{padding:24px 10px 20px 24px;border-right:1px solid #232c2a}
+.sa{display:block;width:100%;height:auto;max-height:760px}
+.sa .gr{stroke:#1d2624;stroke-width:1}
+.sa .eq{stroke:#3a4744;stroke-width:1;stroke-dasharray:6 6}
+.sa .gl{fill:#5d6a66;font:500 11px var(--mono)}
+.sa .land{fill:#1c2427;stroke:#3d4a47;stroke-width:1;stroke-linejoin:round}
+.sa .hi{fill:#0d6b45;stroke:#cfe3d8;stroke-width:1;stroke-linejoin:round;fill-opacity:.82}
+.sa .cn{fill:#e9ece8;font:700 17px var(--display);letter-spacing:.06em;pointer-events:none}
+.sa .mk{cursor:pointer;outline:none}
+.sa .ld{stroke:#f2b705;stroke-width:1.2;stroke-dasharray:3 3}
+.sa .pt{fill:#f2b705;stroke:#0e1214;stroke-width:1.5}
+.sa .mk rect{fill:#f2b705;stroke:#0e1214;stroke-width:2}
+.sa .mn{fill:#0e1214;font:700 13px var(--mono);pointer-events:none}
+.sa .halo{fill:#f2b705;opacity:0;transition:opacity .2s}
+.sa .mk.on .halo,.sa .mk:focus-visible .halo{opacity:.28}
+.sa .mk.on rect{fill:#fff}
+.sts{list-style:none;margin:0;padding:12px 0;display:grid;align-content:start}
+.st{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 24px;border-left:3px solid transparent;cursor:default;transition:background .15s}
+.st.on{background:#161e1d;border-left-color:#f2b705}
+.st-n{width:26px;height:26px;display:grid;place-items:center;background:#f2b705;color:#0e1214;font:700 13px var(--mono);transform:rotate(45deg) scale(.82);margin-top:2px}
+.st-n i{transform:rotate(-45deg);font-style:normal}
+.st-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.st-top b{font:700 21px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.st-top span{font:500 12px/1 var(--mono);color:#f2b705;white-space:nowrap}
+.st p{margin:5px 0 0;font-size:15px;color:#b4bfba;line-height:1.5}
+/* projetos */
+.phase{margin-bottom:40px}
+.ph-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ph-head h3{margin:0;font:700 28px/1 var(--display);text-transform:uppercase}
+.ph-n{font:600 13px/1 var(--mono);background:var(--signal);color:#121816;padding:5px 8px}
+.ph-head p{margin:0;flex-basis:100%;color:var(--muted);font-size:15px}
+
+.pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pj{background:var(--sheet);border:1px solid var(--line);padding:22px 22px 24px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.pj:hover{border-color:var(--sign)}
+.pj-g{width:46px;height:46px;fill:none;stroke:var(--sign);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.pj-g .d{stroke:var(--signal);stroke-dasharray:4 5}
+.pj-meta{display:flex;justify-content:space-between;gap:10px;font:500 11.5px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pj h3{margin:4px 0 0;font:700 27px/1.05 var(--display);text-transform:uppercase}
+.pj-role{color:var(--sign);font-weight:600;font-size:15px}
+.pj p{margin:4px 0 0;font-size:15.5px;color:var(--ink)}
+
+/* experiência como eixo com estacas */
+.seg{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:10px 0 34px}
+.seg-head{position:sticky;top:20px;align-self:start}
+.seg-head h3{margin:0;font:700 40px/1 var(--display);text-transform:uppercase}
+.seg-head span{display:block;margin-top:6px;font:500 13px/1.3 var(--mono);color:var(--muted)}
+.evs{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid var(--line);display:grid;gap:26px}
+.ev{display:grid;grid-template-columns:150px 1fr;gap:18px;position:relative}
+.ev::before{content:"";position:absolute;left:-36px;top:7px;width:12px;height:12px;background:var(--sheet);border:2px solid var(--sign);transform:rotate(45deg)}
+.ev:first-child::before{background:var(--sign)}
+.ev-when{font:500 13px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.ev h4,.ed h4{margin:0;font:600 19px/1.3 var(--body)}
+.ev-org{color:var(--sign);font-weight:500;margin-top:2px}
+.ev p,.ed p{margin:6px 0 0;max-width:68ch}
+.ev ul{margin:8px 0 0;padding-left:18px;max-width:72ch}
+.ev li{margin:5px 0}
+.km{font:500 12px/1 var(--mono);color:var(--muted);white-space:nowrap;background:var(--paper);border:1px solid var(--line);padding:2px 6px}
+
+/* formação */
+.eds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.ed{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.pill{display:inline-block;font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 7px;border:1px solid var(--sign);color:var(--sign);vertical-align:3px;margin-left:4px}
+
+/* cursos */
+.cx{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start}
+.bars{display:grid;gap:4px}
+.bar{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 12px;border:1px solid transparent;border-left:3px solid transparent}
+.bar:hover{background:var(--sheet)}
+.bar:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+.bar[aria-pressed="true"]{background:var(--sheet);border-color:var(--line);border-left-color:var(--signal)}
+.bar .nm{font-weight:600;font-size:15.5px;line-height:1.3}
+.bar .hv{font:500 13px/1.3 var(--mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.bar .tr{grid-column:1/-1;height:6px;background:var(--line);position:relative;margin-top:4px}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--sign)}
+.bar.all .nm{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.list-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.list-head label{font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+#q{flex:1;min-width:200px;font:400 16px/1.2 var(--body);padding:11px 14px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:0}
+#q:focus{outline:2px solid var(--signal);outline-offset:0;border-color:transparent}
+.count{font:500 12.5px/1 var(--mono);color:var(--muted)}
+.clist{list-style:none;margin:0;padding:0;max-height:620px;overflow:auto;border-top:1px solid var(--ink)}
+.clist li{display:grid;grid-template-columns:1fr 56px 64px;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);align-items:start}
+.clist .t{font-weight:500;line-height:1.35}
+.clist .by{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.clist .g{display:block;font:500 10.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sign);margin-top:4px}
+.clist .y,.clist .h{font:500 13px/1.4 var(--mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.clist .h{color:var(--ink)}
+.empty{padding:20px 4px;color:var(--muted)}
+
+/* ferramentas e competências */
+.prs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:44px}
+.pr{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--sheet)}
+.pr-code{font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--hero-ink);background:var(--hero);padding:5px 7px;display:inline-block}
+.pr h4{margin:10px 0 4px;font:700 22px/1.1 var(--display);text-transform:uppercase}
+.pr p{margin:0;font-size:15px;color:var(--muted)}
+.sub{font:700 24px/1 var(--display);text-transform:uppercase;margin:0 0 16px}
+.sks{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 32px}
+.sk h4{margin:0 0 8px;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sign)}
+.sk ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.sk li{padding-left:16px;position:relative}
+.sk li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--signal)}
+
+/* rodapé */
+.foot{background:var(--hero);color:var(--hero-ink);margin-top:56px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-top:40px;padding-bottom:40px}
+.foot h2{margin:0;font:700 clamp(30px,4vw,44px)/1 var(--display);text-transform:uppercase}
+.foot small{display:block;margin-top:8px;font:500 12px/1.4 var(--mono);color:var(--hero-muted)}
+
+@media (max-width:1000px){
+  .hero-foot{grid-template-columns:1fr}
+  .plates{justify-content:flex-start}
+  .pjs,.prs,.sks{grid-template-columns:1fr 1fr}
+  .cx{grid-template-columns:1fr}
+  .mapbox{grid-template-columns:1fr}
+  .map-wrap{border-right:0;border-bottom:1px solid #232c2a}
+  .sa{max-height:620px;margin:0 auto}
+  .profile{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .hero-main{grid-template-columns:1fr;gap:28px}
+  .portrait{order:-1;max-width:150px}
+  .portrait figcaption{display:none}
+  .figs{grid-template-columns:1fr 1fr;gap:14px 0}
+  .seg{grid-template-columns:1fr;gap:14px}
+  .seg-head{position:static}
+  .ev{grid-template-columns:1fr;gap:2px}
+  .eds{grid-template-columns:1fr}
+  .ed{grid-template-columns:1fr;gap:2px}
+  .align{height:180px}
+}
+@media (max-width:560px){
+  .pjs,.prs,.sks{grid-template-columns:1fr}
+  .clist li{grid-template-columns:1fr 54px}
+  .clist .y{display:none}
+  .fact{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .hero,.foot{background:#fff;color:#000}
+  .hero::before,.align,.topbar nav{display:none}
+  .hero h1 .l2{color:#000;-webkit-text-stroke:0}
+  .clist{max-height:none;overflow:visible}
+  .seg-head{position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span>Currículo · nov/2026</span>
+      <nav aria-label="Seções">
+        <a href="#mapa">Mapa</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#cursos">Cursos</a><a href="#contato">Contato</a>
+      </nav>
+    </div>
+    <div class="hero-main">
+      <div>
+      <h1>Ernesto Gabriel<br><span class="l2">Campos Pérez</span></h1>
+      <p class="tagline">Engenheiro Civil. <b>Rodovias, pavimentação, túneis e BIM</b>, da obra ao modelo em Civil 3D.</p>
+      <div class="regs">
+        <span>CREA-SP <b>5071747280-SP</b></span><span>CREA-PR <b>PR-233265/D</b></span><span>CIP <b>311879</b></span><span>CIV <b>302.436</b></span><span><b>São Paulo/SP</b></span>
+      </div>
+      </div>
+      <figure class="portrait"><img src="foto.jpg" alt="Retrato de Ernesto Campos" width="280" height="280"><figcaption>Eng. Ernesto Campos</figcaption></figure>
+    </div>
+    <div class="align" role="img" aria-label="Eixo da carreira: Venezuela de 2008 a 2017, Peru de 2017 a 2024, Brasil de 2024 até hoje">
+      <canvas id="axis"></canvas>
+    </div>
+    <div class="hero-foot">
+      <div class="figs">
+        <div class="fig"><b>2008</b><span>início em obras</span></div>
+        <div class="fig"><b>152 km</b><span>de rodovias como residente ou chefe de laboratório</span></div>
+        <div class="fig"><b>3</b><span>países: Venezuela, Peru e Brasil</span></div>
+        <div class="fig"><b>86</b><span>cursos · 1.719,5 h</span></div>
+      </div>
+      <div class="plates"><a class="plate" href="mailto:ernestokmpos@gmail.com"><span class="plate-k">E-mail</span>ernestokmpos@gmail.com</a>
+<a class="plate" href="https://wa.me/5545991162125"><span class="plate-k">WhatsApp</span>+55 45 99116-2125</a>
+<a class="plate" href="https://www.linkedin.com/in/ernestokmps"><span class="plate-k">LinkedIn</span>/in/ernestokmps</a></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="perfil" aria-labelledby="h-perfil">
+    <div class="sec-head"><span class="sec-n">01</span><h2 id="h-perfil">Perfil</h2></div>
+    <div class="profile">
+      <div>
+        <p>Engenheiro Civil com trajetória em obras desde 2008 na Venezuela, no Peru e no Brasil. Foi engenheiro residente em melhoramento e reabilitação de rodovias, chefe de laboratório de solos, concreto e asfalto, chefe de topografia, engenheiro de produção e inspetor de conservação viária para a PROVIAS NACIONAL.</p>
+        <p>Hoje projeta em Civil 3D para a Maubertec em São Paulo (túnel Chucri Zaidan, SP-253) e é responsável técnico da INKAVE, onde desenvolve ferramentas que automatizam verificação normativa, seções transversais, terraplenagem e sinalização.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="k">Formação</span><span class="v">Bacharel em Engenharia Civil (2012), revalidado pela UFRR</span></div>
+        <div class="fact"><span class="k">Especialista</span><span class="v">Pavimentação e Restauração Rodoviária · Projetos em BIM</span></div>
+        <div class="fact"><span class="k">Em curso</span><span class="v">Mestrado em Geotecnia · BIM em Infraestrutura (PUC Minas)</span></div>
+        <div class="fact"><span class="k">Idiomas</span><span class="v">Espanhol · Português</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="mapa" aria-labelledby="h-mapa">
+    <div class="sec-head"><span class="sec-n">02</span><h2 id="h-mapa">Onde atuou</h2><p>Oito frentes de trabalho em três países da América do Sul. Passe o cursor ou toque em um local para destacá-lo.</p></div>
+    <div class="mapbox">
+      <div class="map-wrap"><svg class="sa" viewBox="0 0 536 710" role="img" aria-label="Mapa da América do Sul com Venezuela, Peru e Brasil destacados e os locais de atuação numerados"><line class="gr" x1="0" y1="45.0" x2="536" y2="45.0"/><text class="gl" x="532" y="40.0" text-anchor="end">10°N</text><line class="eq" x1="0" y1="145.0" x2="536" y2="145.0"/><text class="gl" x="532" y="140.0" text-anchor="end">0°</text><line class="gr" x1="0" y1="245.0" x2="536" y2="245.0"/><text class="gl" x="532" y="240.0" text-anchor="end">10°S</text><line class="gr" x1="0" y1="345.0" x2="536" y2="345.0"/><text class="gl" x="532" y="340.0" text-anchor="end">20°S</text><line class="gr" x1="0" y1="445.0" x2="536" y2="445.0"/><text class="gl" x="532" y="440.0" text-anchor="end">30°S</text><line class="gr" x1="0" y1="545.0" x2="536" y2="545.0"/><text class="gl" x="532" y="540.0" text-anchor="end">40°S</text><line class="gr" x1="0" y1="645.0" x2="536" y2="645.0"/><text class="gl" x="532" y="640.0" text-anchor="end">50°S</text><line class="gr" x1="75.2" y1="0" x2="75.2" y2="710"/><line class="gr" x1="169.1" y1="0" x2="169.1" y2="710"/><line class="gr" x1="263.1" y1="0" x2="263.1" y2="710"/><line class="gr" x1="357.1" y1="0" x2="357.1" y2="710"/><line class="gr" x1="451.1" y1="0" x2="451.1" y2="710"/><path class="land" d="M99.6,59.0 L105.2,64.0 L116.5,51.0 L117.5,41.0 L124.0,35.0 L129.7,32.5 L138.1,32.0 L147.5,27.0 L156.9,21.0 L159.7,26.0 L154.1,35.0 L158.8,37.0 L156.0,36.0 L161.6,32.0 L167.3,29.0 L169.1,23.0 L172.9,30.0 L184.2,36.0 L187.9,40.0 L198.3,39.0 L206.7,39.0 L218.9,43.5 L226.5,39.0 L238.7,38.0 L245.3,38.0 L241.5,40.0 L244.3,45.0 L253.7,59.0 L265.0,62.0 L277.2,73.0 L281.0,77.0 L290.4,85.0 L308.2,86.0 L320.4,87.5 L335.5,96.0 L342.0,103.0 L347.7,113.0 L357.1,127.0 L357.1,139.0 L371.2,151.0 L371.2,159.0 L385.3,152.0 L409.7,170.0 L432.3,173.0 L452.9,174.0 L465.1,182.0 L479.2,194.0 L496.2,199.0 L499.9,216.0 L498.0,229.0 L491.5,242.0 L477.4,257.0 L465.1,275.0 L460.4,293.0 L458.6,321.0 L453.9,335.0 L448.2,348.0 L441.7,364.0 L432.3,374.0 L421.0,375.0 L407.8,378.0 L391.9,385.0 L376.8,395.0 L370.2,408.0 L370.2,421.0 L368.4,431.0 L359.0,439.0 L350.5,455.0 L337.3,467.0 L325.1,482.0 L311.0,494.0 L298.8,494.0 L283.8,489.0 L277.2,490.0 L288.5,503.0 L294.1,509.0 L286.6,525.0 L272.5,531.0 L249.0,535.0 L241.5,533.0 L244.3,545.0 L236.8,551.0 L216.1,553.0 L215.2,563.0 L228.3,567.0 L220.8,574.0 L213.3,585.0 L210.5,595.0 L192.6,605.0 L197.3,613.0 L208.6,623.0 L191.7,638.0 L185.1,646.0 L177.6,655.0 L179.5,661.0 L184.2,668.0 L173.8,670.0 L182.3,672.0 L185.1,681.0 L202.0,691.0 L214.2,693.0 L197.3,697.0 L182.3,700.0 L169.1,696.0 L154.1,687.0 L141.0,679.0 L125.9,668.0 L120.3,650.0 L116.5,630.0 L125.9,622.0 L116.5,611.0 L127.8,603.0 L135.3,589.0 L129.7,575.0 L132.5,564.0 L134.4,555.0 L137.2,540.0 L134.4,522.0 L141.9,511.0 L148.5,495.0 L153.2,481.0 L154.1,475.0 L155.0,455.0 L156.9,440.0 L160.7,418.0 L164.4,395.0 L165.4,381.0 L168.2,360.0 L167.3,347.0 L166.3,329.0 L156.9,321.0 L146.6,312.0 L135.3,307.0 L120.3,299.0 L110.9,284.0 L109.0,275.0 L102.4,265.0 L96.8,255.0 L92.1,245.0 L87.4,234.0 L84.6,226.0 L78.9,216.0 L76.1,213.0 L64.8,205.0 L63.0,192.0 L65.8,187.0 L72.4,179.0 L76.1,170.0 L73.3,171.0 L66.7,167.0 L70.5,154.0 L74.2,145.0 L75.2,137.0 L84.6,133.0 L86.5,127.0 L94.0,119.0 L99.6,106.0 L100.5,92.0 L98.7,79.0 L94.9,73.0 Z"/><path class="hi" data-c="VE" d="M150.6,29.0 L156.9,26.5 L159.7,26.0 L154.1,35.0 L158.8,37.0 L156.0,36.0 L161.6,32.0 L167.3,29.0 L169.1,23.0 L172.9,30.0 L184.2,36.0 L187.9,40.0 L198.3,39.0 L206.7,39.0 L218.9,43.5 L226.5,39.0 L238.7,38.0 L245.3,38.0 L241.5,40.0 L244.3,45.0 L253.7,59.0 L263.1,60.0 L256.5,69.0 L258.4,76.0 L251.8,83.0 L251.8,89.0 L256.5,93.0 L244.3,103.0 L231.2,106.0 L223.6,104.0 L218.0,119.0 L225.5,125.0 L221.8,131.0 L211.4,136.0 L206.7,137.0 L199.2,133.0 L194.5,124.0 L189.8,115.0 L194.5,109.0 L189.8,101.0 L192.6,89.0 L191.7,83.0 L174.8,84.0 L168.2,76.0 L159.7,75.0 L150.4,75.0 L146.6,71.0 L145.7,62.0 L142.8,54.0 L139.1,53.0 L141.9,45.0 L144.7,37.0 L148.5,34.0 Z"/><path class="hi" data-c="PE" d="M72.4,179.0 L65.8,187.0 L63.0,192.0 L64.8,205.0 L76.1,213.0 L78.9,216.0 L84.6,226.0 L87.4,234.0 L92.1,245.0 L96.8,255.0 L102.4,265.0 L109.0,275.0 L110.9,284.0 L120.3,299.0 L135.3,307.0 L146.6,312.0 L156.9,321.0 L165.4,328.5 L171.0,321.0 L173.8,316.0 L178.5,308.0 L179.5,303.0 L174.8,297.0 L176.7,291.0 L179.5,287.0 L180.4,274.0 L181.4,270.0 L172.9,254.5 L163.5,255.0 L164.4,240.0 L156.9,245.0 L148.5,245.0 L146.6,240.0 L139.1,239.0 L141.0,235.0 L131.6,221.0 L134.4,218.0 L140.0,210.0 L141.9,198.0 L150.4,194.0 L160.7,189.0 L169.1,188.0 L163.5,183.0 L165.4,175.0 L169.1,172.0 L156.0,168.0 L147.5,169.0 L140.0,163.0 L131.6,155.0 L125.9,149.0 L119.3,146.0 L116.5,151.0 L120.3,155.0 L107.1,171.0 L94.9,174.0 L89.3,184.0 L87.4,191.0 L81.8,194.0 L76.1,189.0 L72.4,179.0 Z"/><path class="hi" data-c="BR" d="M342.0,103.0 L347.7,113.0 L357.1,127.0 L357.1,139.0 L371.2,151.0 L371.2,159.0 L385.3,152.0 L409.7,170.0 L432.3,173.0 L452.9,174.0 L465.1,182.0 L479.2,194.0 L496.2,199.0 L499.9,216.0 L498.0,229.0 L491.5,242.0 L477.4,257.0 L465.1,275.0 L460.4,293.0 L458.6,321.0 L453.9,335.0 L448.2,348.0 L441.7,364.0 L432.3,374.0 L421.0,375.0 L407.8,378.0 L391.9,385.0 L376.8,395.0 L370.2,408.0 L370.2,421.0 L368.4,431.0 L359.0,439.0 L350.5,455.0 L337.3,467.0 L325.1,482.0 L324.2,476.0 L326.1,470.0 L313.9,460.0 L304.5,454.0 L300.7,456.0 L285.7,447.0 L296.9,435.0 L304.5,426.0 L312.9,420.0 L321.4,416.0 L323.3,406.0 L313.9,401.0 L316.7,385.0 L313.9,383.0 L304.5,371.0 L302.6,368.0 L282.8,366.0 L282.8,352.0 L280.0,343.0 L286.6,327.0 L278.1,318.0 L278.1,308.0 L261.2,308.0 L258.4,296.0 L260.3,282.0 L246.2,280.0 L234.9,271.0 L221.8,270.0 L213.3,260.0 L213.3,253.0 L212.4,243.0 L201.1,244.0 L191.7,251.0 L182.3,256.0 L172.9,254.5 L163.5,255.0 L164.4,240.0 L156.9,245.0 L148.5,245.0 L146.6,240.0 L139.1,239.0 L141.0,235.0 L131.6,221.0 L134.4,218.0 L140.0,210.0 L141.9,198.0 L150.4,194.0 L160.7,189.0 L169.1,188.0 L170.1,187.0 L172.9,155.0 L174.8,151.0 L169.1,139.0 L176.7,138.0 L175.7,134.0 L188.9,128.0 L194.5,124.0 L199.2,133.0 L206.7,137.0 L211.4,136.0 L221.8,131.0 L225.5,125.0 L218.0,119.0 L223.6,104.0 L231.2,106.0 L244.3,103.0 L256.5,93.0 L262.2,99.0 L266.9,106.0 L265.0,117.0 L264.1,122.0 L272.5,132.0 L280.0,130.0 L291.3,126.0 L300.7,127.0 L310.1,121.0 L318.6,124.0 L329.8,123.0 L338.3,111.0 Z"/><text class="cn" x="207" y="77" text-anchor="middle">VENEZUELA</text><text class="cn" x="137" y="221" text-anchor="middle">PERU</text><text class="cn" x="334" y="255" text-anchor="middle">BRASIL</text><g class="mk" data-s="ve" tabindex="0" aria-label="1. Sucre e Monagas, 2008 – 2017"><line class="ld" x1="231.2" y1="42.5" x2="231.2" y2="13.0"/><circle class="pt" cx="231.2" cy="42.5" r="3.2"/><g transform="translate(231.2,13.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">1</text></g></g><g class="mk" data-s="pe-ica" tabindex="0" aria-label="2. Pisco, Paracas e La Tinguiña · Ica, 2017 – 2023"><line class="ld" x1="113.7" y1="283.5" x2="31.9" y2="287.0"/><circle class="pt" cx="113.7" cy="283.5" r="3.2"/><g transform="translate(31.9,287.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">2</text></g></g><g class="mk" data-s="pe-ll" tabindex="0" aria-label="3. Trujillo e Santa – Chuquicara · La Libertad, 2020 – 2022"><line class="ld" x1="90.2" y1="232.5" x2="31.9" y2="233.0"/><circle class="pt" cx="90.2" cy="232.5" r="3.2"/><g transform="translate(31.9,233.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">3</text></g></g><g class="mk" data-s="pe-paita" tabindex="0" aria-label="4. Paita · Piura, 2022"><line class="ld" x1="64.8" y1="195.9" x2="31.9" y2="175.0"/><circle class="pt" cx="64.8" cy="195.9" r="3.2"/><g transform="translate(31.9,175.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">4</text></g></g><g class="mk" data-s="pe-lam" tabindex="0" aria-label="5. Motupe · Lambayeque, 2023"><line class="ld" x1="77.5" y1="206.0" x2="31.9" y2="204.0"/><circle class="pt" cx="77.5" cy="206.0" r="3.2"/><g transform="translate(31.9,204.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">5</text></g></g><g class="mk" data-s="pe-lima" tabindex="0" aria-label="6. Lurín · Lima, 2024"><line class="ld" x1="104.8" y1="267.5" x2="31.9" y2="260.0"/><circle class="pt" cx="104.8" cy="267.5" r="3.2"/><g transform="translate(31.9,260.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">6</text></g></g><g class="mk" data-s="br-cvel" tabindex="0" aria-label="7. Cascavel · PR, 2024 – 2025"><line class="ld" x1="324.6" y1="394.6" x2="286.6" y2="421.0"/><circle class="pt" cx="324.6" cy="394.6" r="3.2"/><g transform="translate(286.6,421.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">7</text></g></g><g class="mk" data-s="br-sp" tabindex="0" aria-label="8. São Paulo · SP, 2025 – hoje"><line class="ld" x1="388.8" y1="380.5" x2="426.6" y2="411.0"/><circle class="pt" cx="388.8" cy="380.5" r="3.2"/><g transform="translate(426.6,411.0)"><circle class="halo" r="17"/><rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/><text class="mn" y="4.5" text-anchor="middle">8</text></g></g></svg></div>
+      <ol class="sts"><li class="st" data-s="ve"><span class="st-n"><i>1</i></span><div><div class="st-top"><b>Sucre e Monagas</b><span>2008 – 2017</span></div><p>Residência de rodovias em Sucre (Cariaco – Chacopata, Botuco – Agua Fría, Cariaco – El Yunque, Bohordal – Guayaberos), laboratório da T10 em Monagas, projetos e inspeção em Maturín e Carúpano.</p></div></li><li class="st" data-s="pe-ica"><span class="st-n"><i>2</i></span><div><div class="st-top"><b>Pisco, Paracas e La Tinguiña · Ica</b><span>2017 – 2023</span></div><p>COMASUR: topografia, produção no caminho vicinal IC-574 e licitações. DOHWA: projeto em Civil 3D da proteção contra cheias da quebrada Cansas.</p></div></li><li class="st" data-s="pe-ll"><span class="st-n"><i>3</i></span><div><div class="st-top"><b>Trujillo e Santa – Chuquicara · La Libertad</b><span>2020 – 2022</span></div><p>PROVIAS NACIONAL: inspeção da conservação rotineira da Rota PE-12/3N. RENDEL: Civil 3D no expediente das quebradas San Idelfonso e San Carlos (Besalco – Stracon).</p></div></li><li class="st" data-s="pe-paita"><span class="st-n"><i>4</i></span><div><div class="st-top"><b>Paita · Piura</b><span>2022</span></div><p>JAMFEC: projeto viário, pavimentos e impacto viário da habilitação urbana El Solario.</p></div></li><li class="st" data-s="pe-lam"><span class="st-n"><i>5</i></span><div><div class="st-top"><b>Motupe · Lambayeque</b><span>2023</span></div><p>PROVIAS NACIONAL: recuperação da transitabilidade na Rota PE-1NJ.</p></div></li><li class="st" data-s="pe-lima"><span class="st-n"><i>6</i></span><div><div class="st-top"><b>Lurín · Lima</b><span>2024</span></div><p>JAMFEC: projeto viário, pavimentos e estudo de impacto viário da habilitação industrial Industriale.</p></div></li><li class="st" data-s="br-cvel"><span class="st-n"><i>7</i></span><div><div class="st-top"><b>Cascavel · PR</b><span>2024 – 2025</span></div><p>Laboratório de solos e materiais: Conceito Brasil e Fortunato &amp; Roso.</p></div></li><li class="st" data-s="br-sp"><span class="st-n"><i>8</i></span><div><div class="st-top"><b>São Paulo · SP</b><span>2025 – hoje</span></div><p>Maubertec: túnel Chucri Zaidan, SP-253, Cacau Park. INKAVE.</p></div></li></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="projetos" aria-labelledby="h-proj">
+    <div class="sec-head"><span class="sec-n">03</span><h2 id="h-proj">Projetos por fase</h2><p>Projetos executivos, básicos e funcionais, e obras em que atuou no canteiro.</p></div>
+    <div class="phase"><div class="ph-head"><h3>Projeto Executivo</h3><span class="ph-n">8</span><p>Inclui os expedientes técnicos do Peru, equivalentes ao projeto executivo.</p></div><div class="pjs"><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 V30 a24 24 0 0 1 48 0 V52" /><path d="M18 52 V32 a14 14 0 0 1 28 0 V52" /><path d="M2 52 H62" /></svg><div class="pj-meta"><span>São Paulo · Brasil</span><span>2026</span></div><h3>Túnel Chucri Zaidan</h3><div class="pj-role">Maubertec</div><p>Planta, perfis e seções do túnel com geologia, superfícies comparativas, notas de serviço e atualização topográfica. Caso de estudo da dissertação de mestrado.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50 C20 50 22 14 40 14 S60 14 62 14" /><path d="M4 58 C24 58 26 22 42 22 S60 22 62 22" class="d"/><path d="M4 42 C18 42 20 6 38 6 S60 6 62 6" /></svg><div class="pj-meta"><span>São Paulo · Brasil</span><span>2026</span></div><h3>Chucri Zaidan · projeto rodoviário</h3><div class="pj-role">Maubertec</div><p>Projeto rodoviário do sistema viário Chucri Zaidan em Civil 3D, integrado ao projeto do túnel.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50 C20 50 22 14 40 14 S60 14 62 14" /><path d="M4 58 C24 58 26 22 42 22 S60 22 62 22" class="d"/><path d="M4 42 C18 42 20 6 38 6 S60 6 62 6" /></svg><div class="pj-meta"><span>São Paulo · Brasil</span><span>2026</span></div><h3>Rodovia SP-253</h3><div class="pj-role">Maubertec</div><p>Modelo de corredor em Civil 3D: alinhamentos, greide, superelevação e corredores.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="6"/><path d="M32 4 V18 M32 46 V60 M4 32 H18 M46 32 H60"/></svg><div class="pj-meta"><span>São Paulo · Brasil</span><span>2026</span></div><h3>Rotatória Cacau Park</h3><div class="pj-role">Maubertec</div><p>Rotatória de acesso e ramos de ligação com a vicinal, terraplenagem e planta cadastral de desapropriação.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18 H58 M6 32 H58 M6 46 H58 M18 6 V58 M32 6 V58 M46 6 V58"/><rect x="34" y="34" width="10" height="10" class="d"/></svg><div class="pj-meta"><span>Lurín, Lima · Peru</span><span>2024</span></div><h3>Habilitação Industrial Industriale</h3><div class="pj-role">JAMFEC</div><p>Projeto viário e de pavimentos e estudo de impacto viário com Synchro 11 e HCM.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 16 L20 40 H44 L60 16"/><path d="M14 30 C22 26 28 34 36 30 S50 26 54 30" class="d"/><path d="M4 54 H60"/></svg><div class="pj-meta"><span>La Tinguiña, Ica · Peru</span><span>2023</span></div><h3>Quebrada Cansas</h3><div class="pj-role">DOHWA Engineering</div><p>Proteção contra cheias extremas nos setores Los Rosales, La Tinguiña e Chanchajalla. Projeto em Civil 3D.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18 H58 M6 32 H58 M6 46 H58 M18 6 V58 M32 6 V58 M46 6 V58"/><rect x="34" y="34" width="10" height="10" class="d"/></svg><div class="pj-meta"><span>Paita, Piura · Peru</span><span>2022</span></div><h3>Habilitação Urbana El Solario</h3><div class="pj-role">JAMFEC</div><p>Projeto viário, de pavimentos e de impacto viário.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 16 L20 40 H44 L60 16"/><path d="M14 30 C22 26 28 34 36 30 S50 26 54 30" class="d"/><path d="M4 54 H60"/></svg><div class="pj-meta"><span>Trujillo · Peru</span><span>2022</span></div><h3>Quebradas San Idelfonso e San Carlos</h3><div class="pj-role">RENDEL · Consórcio Besalco – Stracon</div><p>Atualização em Civil 3D do expediente técnico do Paquete 01 de soluções integrais.</p></article></div></div><div class="phase"><div class="ph-head"><h3>Projeto Básico</h3><span class="ph-n">1</span><p>Definição técnica da solução para orçamento e contratação.</p></div><div class="pjs"><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 60 L28 4 M42 60 L36 4"/><path d="M20 50 H44 M22 38 H42 M24 26 H40 M26 14 H38"/></svg><div class="pj-meta"><span>Grande São Paulo · Brasil</span><span>2026</span></div><h3>Estação ABC · Linha 10-Turquesa</h3><div class="pj-role">Maubertec</div><p>Planta e layout de via permanente e sistema viário da estação.</p></article></div></div><div class="phase"><div class="ph-head"><h3>Projeto Funcional</h3><span class="ph-n">1</span><p>Estudos de concepção e layout de traçado.</p></div><div class="pjs"><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 50 C20 50 22 14 40 14 S60 14 62 14" /><path d="M4 58 C24 58 26 22 42 22 S60 22 62 22" class="d"/><path d="M4 42 C18 42 20 6 38 6 S60 6 62 6" /></svg><div class="pj-meta"><span>São Paulo · Brasil</span><span>2026</span></div><h3>Rodoanel km 45–50 e km 150</h3><div class="pj-role">Maubertec</div><p>Superfícies, layout, perfis longitudinais e revisão de planta.</p></article></div></div><div class="phase"><div class="ph-head"><h3>Obra e conservação</h3><span class="ph-n">4</span><p>Execução, controle tecnológico e inspeção em campo.</p></div><div class="pjs"><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 60 L28 4 M44 60 L36 4"/><path d="M32 60 V52 M32 44 V36 M32 28 V20 M32 12 V6" class="d"/></svg><div class="pj-meta"><span>Sucre · Venezuela</span><span>2013 – 2014</span></div><h3>Cariaco – Chacopata</h3><div class="pj-role">Engenheiro Residente</div><p>48,35 km de rodovia em concreto asfáltico, da base estabilizada à sinalização.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 60 L28 4 M44 60 L36 4"/><path d="M32 60 V52 M32 44 V36 M32 28 V20 M32 12 V6" class="d"/></svg><div class="pj-meta"><span>Sucre · Venezuela</span><span>2014 – 2015</span></div><h3>Botuco – Agua Fría</h3><div class="pj-role">Engenheiro Residente</div><p>27,96 km de melhoramento e reabilitação, incluindo a ponte Cangrejal de 70 m.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6 H40 M28 6 V26 L12 56 H52 L36 26 V6"/><path d="M18 46 H46"/></svg><div class="pj-meta"><span>Monagas · Venezuela</span><span>2012 – 2013</span></div><h3>Rodovia T10 Monagas</h3><div class="pj-role">Chefe de Laboratório</div><p>Controle de solos, concreto e asfalto em dois trechos que somam 75,7 km.</p></article><article class="pj"><svg class="pj-g" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 46 H58"/><path d="M14 46 L22 30 H42 L50 46"/><circle cx="20" cy="50" r="4"/><circle cx="44" cy="50" r="4"/><path d="M32 30 V18 L44 12"/></svg><div class="pj-meta"><span>La Libertad · Peru</span><span>2020 – 2021</span></div><h3>Rota PE-12/3N</h3><div class="pj-role">Inspeção · PROVIAS NACIONAL</div><p>Inspeção da conservação rotineira do trecho Santa – Chuquicara – Ponte Huarochirí.</p></article></div></div>
+  </section>
+
+  <section class="sec" id="experiencia" aria-labelledby="h-exp">
+    <div class="sec-head"><span class="sec-n">04</span><h2 id="h-exp">Experiência</h2><p>Do mais recente ao mais antigo, por país.</p></div>
+    <div class="seg" data-country="Brasil"><div class="seg-head"><h3>Brasil</h3><span>2024 – hoje</span></div><ol class="evs"><li class="ev"><div class="ev-when">12/2025 – atual</div><div class="ev-body"><h4>Engenheiro Civil · projeto geométrico em Civil 3D</h4><div class="ev-org">Maubertec Engenharia (via INKAVE) · São Paulo</div><ul><li><b>Chucri Zaidan, túnel e projeto rodoviário (projeto executivo):</b> planta, perfis longitudinais, seções do túnel com geologia, superfícies comparativas, notas de serviço e atualização com nova topografia.</li><li><b>Rodovia SP-253 (projeto executivo):</b> digitalização, alinhamentos, greide, superelevação e corredores.</li><li><b>Rotatória Cacau Park (projeto executivo):</b> projeto da rotatória e terraplenagem, acabamento, relatório, planta cadastral de desapropriação e locação de sondagens.</li><li><b>Rodoanel km 45–50 e km 150 (projeto funcional):</b> superfícies, layout, perfis longitudinais e revisão de planta.</li><li><b>Estação ABC, Linha 10-Turquesa (projeto básico):</b> planta e layout de via permanente e sistema viário.</li><li>Mapas dos corredores de ônibus do ABC, volumes da PPP Tietê e apoio na SP-249.</li></ul></div></li><li class="ev"><div class="ev-when">11/2025 – atual</div><div class="ev-body"><h4>Fundador e Responsável Técnico</h4><div class="ev-org">INKAVE</div><p>Engenharia e desenvolvimento de software para infraestrutura viária. Registro da pessoa jurídica no conselho regional aprovado em 01/2026.</p></div></li><li class="ev"><div class="ev-when">09/2025 – 10/2025</div><div class="ev-body"><h4>Técnico de Laboratório II</h4><div class="ev-org">Fortunato &amp; Roso Ltda. · Cascavel/PR</div></div></li><li class="ev"><div class="ev-when">04/2024 – 05/2025</div><div class="ev-body"><h4>Laboratorista</h4><div class="ev-org">Conceito Brasil Engenharia Ltda. · Cascavel/PR</div></div></li></ol></div><div class="seg" data-country="Peru"><div class="seg-head"><h3>Peru</h3><span>2017 – 2024</span></div><ol class="evs"><li class="ev"><div class="ev-when">01/2024 – 04/2024</div><div class="ev-body"><h4>Especialista em Projeto Viário e Pavimentos</h4><div class="ev-org">JAMFEC S.A.C. · Lima</div><p>Expediente técnico de projeto viário e pavimentos da habilitação industrial “Industriale”, Lurín. Estudo de impacto viário com Synchro 11 e HCM na interseção Av. Prolongación Portillo Grande × Calle Nueva 2 (nível de serviço A), projeto de sinalização horizontal e vertical com quantitativos e plano de monitoramento ex-post.</p></div></li><li class="ev"><div class="ev-when">10/2023 – 12/2023</div><div class="ev-body"><h4>Engenheiro de Campo</h4><div class="ev-org">PROVIAS NACIONAL</div><p>Recuperação da transitabilidade por níveis de serviço na Rota PE-1NJ, região Lambayeque. <span class="km">km 6+580 – 10+080</span> e <span class="km">km 74+830 – 75+570</span>.</p></div></li><li class="ev"><div class="ev-when">07/2023 – 10/2023</div><div class="ev-body"><h4>Engenheiro Projetista em Civil 3D</h4><div class="ev-org">DOHWA Engineering Co. Ltd. · Sucursal do Peru</div><p>Expediente técnico do projeto “Quebrada Cansas”: melhoramento e ampliação da proteção contra cheias extremas na quebrada Cansas/Chanchajalla, setores Los Rosales, La Tinguiña e Chanchajalla, distrito de La Tinguiña, Ica.</p></div></li><li class="ev"><div class="ev-when">08/2022 – 12/2022</div><div class="ev-body"><h4>Especialista em Projeto Viário e Pavimentos</h4><div class="ev-org">JAMFEC S.A.C. · Lima</div><p>Expediente técnico de projeto viário, pavimentos e impacto viário da habilitação urbana El Solario, Paita, Piura.</p></div></li><li class="ev"><div class="ev-when">07/2022 – 08/2022</div><div class="ev-body"><h4>Especialista Civil 3D</h4><div class="ev-org">RENDEL Construcción S.A.C. · Lima</div><p>Suporte ao escritório técnico do Consórcio Besalco – Stracon na atualização em Civil 3D do expediente técnico “Paquete 01 – Soluciones Integrales de las Quebradas San Idelfonso y San Carlos”, Trujillo.</p></div></li><li class="ev"><div class="ev-when">12/2020 – 10/2021</div><div class="ev-body"><h4>Engenheiro Assistente de Inspeção</h4><div class="ev-org">PROVIAS NACIONAL · Unidade Zonal La Libertad</div><p>Inspeção da conservação rotineira da rede viária pavimentada, trecho Santa – Chuquicara – Ponte Huarochirí, Rota PE-12/3N. Serviço concluído sem penalidades.</p></div></li><li class="ev"><div class="ev-when">08/2019 – 12/2020</div><div class="ev-body"><h4>Analista de Licitações</h4><div class="ev-org">COMASUR SAC</div><p>Preparação de propostas para licitações de obras públicas.</p></div></li><li class="ev"><div class="ev-when">09/2018 – 08/2019</div><div class="ev-body"><h4>Engenheiro de Produção</h4><div class="ev-org">COMASUR SAC</div><p>Melhoramento do caminho vicinal IC-574, trecho La Villa Túpac Amaru Inca – Los Paracas, Humay, Pisco, Ica, em revestimento primário estabilizado com cloreto de cálcio.</p></div></li><li class="ev"><div class="ev-when">11/2017 – 08/2018</div><div class="ev-body"><h4>Chefe de Topografia</h4><div class="ev-org">COMASUR SAC</div><p>Urbanização Poblado Campestre Solimar e anel viário da zona sudeste de Paracas; pavimentação de ruas e calçadas no setor San Pedro (Pisco); setorização da rede de água potável de Túpac Amaru Inca.</p></div></li></ol></div><div class="seg" data-country="Venezuela"><div class="seg-head"><h3>Venezuela</h3><span>2008 – 2017</span></div><ol class="evs"><li class="ev"><div class="ev-when">07/2016 – 06/2017</div><div class="ev-body"><h4>Engenheiro Residente</h4><div class="ev-org">Constructora Los Zamoranos C.A.</div><p>Melhoramento da rodovia Bohordal – Guayaberos, municípios Cajigal e Arismendi, estado Sucre. Reciclagem e base estabilizada, imprimação, CBUQ, bueiros TMC e MCA, sinalização.</p></div></li><li class="ev"><div class="ev-when">05/2015 – 06/2016</div><div class="ev-body"><h4>Engenheiro Residente</h4><div class="ev-org">Constructora Los Zamoranos C.A.</div><p>Melhoramento da rodovia Cariaco – Santa Marta – El Yunque, municípios Ribero, Andrés Eloy Blanco e Bermúdez, estado Sucre.</p></div></li><li class="ev"><div class="ev-when">03/2014 – 03/2015</div><div class="ev-body"><h4>Engenheiro Residente</h4><div class="ev-org">Asoc. Coop. Soluciones Integrales SITMERC R.L.</div><p>Melhoramento e reabilitação da rodovia Botuco – Juan Sánchez – Cangrejal – Agua Fría, município Andrés Mata, estado Sucre, incluindo a ponte Cangrejal de 70 m. <span class="km">27,96 km</span></p></div></li><li class="ev"><div class="ev-when">07/2013 – 05/2014</div><div class="ev-body"><h4>Engenheiro Residente</h4><div class="ev-org">Asoc. Coop. Soluciones Integrales SITMERC R.L.</div><p>Melhoramento e construção da rodovia Cariaco – Chacopata, município Ribero, estado Sucre, em concreto asfáltico. <span class="km">48,35 km</span></p></div></li><li class="ev"><div class="ev-when">2013 – 2016</div><div class="ev-body"><h4>Docente Colaborador</h4><div class="ev-org">Fundación Misión Sucre · Aldeas Universitárias</div><p>Topografia e vialidade, materiais e técnicas de construção, sistemas construtivos, instalações em edificações, física e estática e projeto sociotecnológico.</p></div></li><li class="ev"><div class="ev-when">01/2013 – 06/2013</div><div class="ev-body"><h4>Chefe de Laboratório de Solos, Concreto e Asfalto</h4><div class="ev-org">Asoc. Coop. Soluciones Integrales SITMERC R.L.</div><p>Rodovia T10, trecho DV San Luis – Costo Arriba – Entr. La Encrucijada (T13) – La Toscana – Jusepín, município Maturín, estado Monagas. <span class="km">36,73 km</span></p></div></li><li class="ev"><div class="ev-when">06/2012 – 01/2013</div><div class="ev-body"><h4>Chefe de Laboratório de Solos, Concreto e Asfalto</h4><div class="ev-org">Asoc. Coop. Soluciones Integrales SITMERC R.L.</div><p>Rodovia T10, trecho San Miguel – Miraflores, municípios Bolívar e Punceres, estado Monagas. <span class="km">38,95 km</span></p></div></li><li class="ev"><div class="ev-when">02/2010 – 06/2012</div><div class="ev-body"><h4>Projetista Civil</h4><div class="ev-org">Asoc. Coop. Soluciones Integrales SITMERC R.L.</div><p>Gerência de projetos.</p></div></li><li class="ev"><div class="ev-when">11/2009 – 01/2010</div><div class="ev-body"><h4>Inspetor de Controle de Qualidade</h4><div class="ev-org">Projeto 10.000 Moradias (EPC) · Ministerio de Vivienda y Hábitat</div><p>Maturín, estado Monagas.</p></div></li><li class="ev"><div class="ev-when">01/2009 – 11/2009</div><div class="ev-body"><h4>Projetista</h4><div class="ev-org">Asoc. Coop. El Sol de Oriente 81 R.L.</div><p>Gerência técnica: elaboração de projetos para a PDVSA.</p></div></li><li class="ev"><div class="ev-when">05/2008 – 01/2009</div><div class="ev-body"><h4>Inspetor de Obras</h4><div class="ev-org">Asoc. Coop. El Sol de Oriente 81 R.L.</div><p>Obras públicas.</p></div></li><li class="ev"><div class="ev-when">2008</div><div class="ev-body"><h4>Estágio · Técnico em Construção Civil</h4><div class="ev-org">Instituto de la Vivienda del Estado Monagas (IVIM)</div><p>Gerência técnica.</p></div></li></ol></div>
+  </section>
+
+  <section class="sec" id="formacao" aria-labelledby="h-form">
+    <div class="sec-head"><span class="sec-n">05</span><h2 id="h-form">Formação</h2></div>
+    <ul class="eds"><li class="ed"><div class="ev-when">2026</div><div><h4>Especialização em Building Information Modeling: Projetos de Infraestrutura <span class="pill">em andamento</span></h4><div class="ev-org">PUC Minas Virtual</div></div></li><li class="ed"><div class="ev-when">2026</div><div><h4>Mestrado em Engenharia Civil, menção em Geotecnia <span class="pill">em andamento</span></h4><div class="ev-org">Universidad Privada de Tacna · Peru</div><p>Dissertação: análise probabilística da resposta deformacional de escavações cut-and-cover sob incerteza geotécnica. Caso Chucri Zaidan, Santo Amaro, São Paulo.</p></div></li><li class="ed"><div class="ev-when">03/2025 – 09/2026</div><div><h4>Especialização em Gerenciamento, Implantação e Desenvolvimento de Projetos em BIM</h4><div class="ev-org">Faculdade Faculeste · Coronel Fabriciano/MG · 720 h</div><p>Ferramentas BIM para engenharia e arquitetura, planejamento e orçamento em BIM, interoperabilidade e colaboração, gerenciamento de projetos.</p></div></li><li class="ed"><div class="ev-when">2026</div><div><h4>Pós-Graduação em Cálculo Estrutural e Fundações</h4><div class="ev-org">Faculdade Faculeste · São Paulo</div><p>TCC: dimensionamento de estacas hélice contínua monitorada, integrando capacidade de carga geotécnica e verificação estrutural (NBR 6122 e NBR 6118).</p></div></li><li class="ed"><div class="ev-when">05/2024 – 03/2025</div><div><h4>Especialização em Pavimentação e Restauração Rodoviária</h4><div class="ev-org">Faculdade Iguaçu · Capanema/PR · 720 h</div><p>Projeto e dimensionamento de pavimentos, materiais asfálticos, manutenção e reabilitação, controle de qualidade em obras rodoviárias.</p></div></li><li class="ed"><div class="ev-when">12/2012</div><div><h4>Bacharel em Engenharia Civil</h4><div class="ev-org">Universidad Politécnica Territorial del Norte de Monagas “Ludovico Silva” · Venezuela</div><p>Título de origem: Ingeniero en Construcción Civil. Revalidado no Brasil pela UFRR (Plataforma Carolina Bori, 03/2024) e reconhecido no Peru pela SUNEDU (2018).</p></div></li><li class="ed"><div class="ev-when">12/2008</div><div><h4>Técnico Superior Universitário em Construção Civil</h4><div class="ev-org">Instituto Universitario de Tecnología de Caripito · Venezuela</div></div></li><li class="ed"><div class="ev-when">2026</div><div><h4>BIM com base no SINAPI <span class="pill">em andamento</span></h4><div class="ev-org">IDD Educação Avançada · curso livre</div></div></li></ul>
+  </section>
+
+  <section class="sec" id="cursos" aria-labelledby="h-cursos">
+    <div class="sec-head"><span class="sec-n">06</span><h2 id="h-cursos">Cursos e eventos</h2><p>86 certificados entre 2006 e 2025, somando 1.719,5 h com carga horária declarada. Escolha uma especialidade ou busque por tema, instituição ou software.</p></div>
+    <div class="cx">
+      <div class="bars" id="bars" role="group" aria-label="Filtrar por especialidade"></div>
+      <div>
+        <div class="list-head">
+          <label for="q">Buscar</label>
+          <input id="q" type="search" placeholder="Ex.: Civil 3D, taludes, Enap, asfalto" autocomplete="off">
+          <span class="count" id="count" aria-live="polite"></span>
+        </div>
+        <ul class="clist" id="clist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ferramentas" aria-labelledby="h-tools">
+    <div class="sec-head"><span class="sec-n">07</span><h2 id="h-tools">Ferramentas e competências</h2><p>Suíte INKAVE ROAD para Civil 3D 2025, desenvolvida pela INKAVE.</p></div>
+    <div class="prs"><div class="pr"><span class="pr-code">ROAD QA</span><h4>Auditoria de projeto viário</h4><p>Verificação determinística da geometria em Civil 3D contra DNIT (IPR 706, 718, 740, 753) e DER-SP.</p></div><div class="pr"><span class="pr-code">MCP READ</span><h4>Leitura do modelo Civil 3D</h4><p>Host próprio para leitura de modelos Civil 3D 2025.</p></div><div class="pr"><span class="pr-code">NS-01</span><h4>Seções transversais</h4><p>Geração de pranchas de seções transversais.</p></div><div class="pr"><span class="pr-code">SCE</span><h4>Terraplenagem</h4><p>Plug-in de terraplenagem para Civil 3D 2025.</p></div><div class="pr"><span class="pr-code">SIGNAL</span><h4>Sinalização viária</h4><p>Sinalização vertical e suportes.</p></div><div class="pr"><span class="pr-code">SIM</span><h4>Simulação veicular</h4><p>Integração com Autodesk Vehicle Tracking.</p></div></div>
+    <h3 class="sub">Competências</h3>
+    <div class="sks"><div class="sk"><h4>Obras rodoviárias</h4><ul><li>Residência de obra</li><li>Conservação por níveis de serviço</li><li>Inspeção e fiscalização</li><li>Orçamentação de obras rodoviárias</li><li>Estudos de tráfego (Synchro, HCM)</li><li>Hidrologia e drenagem</li></ul></div><div class="sk"><h4>Pavimentação</h4><ul><li>Dimensionamento AASHTO-93 e mecanístico-empírico</li><li>Misturas asfálticas</li><li>Retroanálise deflectométrica</li><li>Micropavimento e reciclagem</li></ul></div><div class="sk"><h4>Geotecnia</h4><ul><li>PLAXIS 2D, GEO5</li><li>Slide, Dips (Rocscience)</li><li>Estabilidade de taludes</li><li>Análise probabilística (LHS)</li></ul></div><div class="sk"><h4>Projeto e BIM</h4><ul><li>Civil 3D 2025, AutoCAD Land</li><li>Revit, Navisworks, ACC</li><li>BIM 5D (IFC, SINAPI)</li><li>C# / .NET · API Civil 3D</li></ul></div><div class="sk"><h4>Custos e planejamento</h4><ul><li>S10, Lulo Win</li><li>MS Project</li><li>Análise de preços unitários</li><li>Valorização e liquidação de obras</li></ul></div><div class="sk"><h4>Normas</h4><ul><li>DNIT IPR 706, 718, 740, 753</li><li>DER-SP</li><li>ABNT NBR 6122 e 6118</li><li>MTC e E.050 (Peru)</li></ul></div></div>
+  </section>
+</main>
+
+<footer class="foot" id="contato">
+  <div class="wrap">
+    <div><h2>Vamos conversar</h2><small>Atualizado em novembro de 2026</small></div>
+    <div class="plates"><a class="plate" href="mailto:ernestokmpos@gmail.com"><span class="plate-k">E-mail</span>ernestokmpos@gmail.com</a>
+<a class="plate" href="https://wa.me/5545991162125"><span class="plate-k">WhatsApp</span>+55 45 99116-2125</a>
+<a class="plate" href="https://www.linkedin.com/in/ernestokmps"><span class="plate-k">LinkedIn</span>/in/ernestokmps</a></div>
+  </div>
+</footer>
+
+<script id="courses-data" type="application/json">[{"g": "Geotecnia e mecânica de solos e rochas", "t": "Introdução à análise de estabilidade de taludes", "by": "Sindicato dos Geólogos de Minas Gerais", "y": 2025, "h": 8}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Modelagem geotécnica Dips 7.0 – Slide 6.0", "by": "CENCASIT · CIP CD Lambayeque", "y": 2021, "h": 120}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Estudo geotécnico em infraestrutura viária", "by": "Grupo INSUR · CIP CD Huánuco", "y": 2020, "h": 72}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Análise e estabilidade de taludes em solos e rochas", "by": "CIP CD Huánuco · CIACEP", "y": 2021, "h": 60}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "I Seminário do Império Geológico", "by": "UNSAAC · Cusco", "y": 2020, "h": 36}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Mecânica dos solos", "by": "IEPI", "y": 2021, "h": 30}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "II Congresso Internacional de Engenharia Geotécnica, Mineração e Sismicidade", "by": "GeoGroup UNI", "y": 2022, "h": 18}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Aplicações da mecânica das rochas na engenharia civil", "by": "GeoGroup UNI", "y": 2021, "h": 12}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Depósitos de rejeitos: estudos básicos e projeto", "by": "GeoGroup UNI · Anddes", "y": 2021, "h": 10}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Norma E.050 Solos e Fundações", "by": "Ministerio de Vivienda · Peru", "y": 2022, "h": 8}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "IV Conferência Internacional: geotecnia aplicada a obras viárias", "by": "ESVIAL UNMSM", "y": 2021, "h": 8}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Python para logging geotécnico, GEO5 em taludes e QGIS aplicado à geotecnia", "by": "GEOPUCP", "y": 2021, "h": 7}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Análise bidimensional de estabilidade de taludes com Slide 2", "by": "SPEG · ISRM Student Chapter", "y": 2021, "h": 4}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Geotecnia aplicada a obras viárias", "by": "GEO5 Peru", "y": 2021, "h": 3}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Tecnologias avançadas para melhoramento de solos", "by": "Capítulo de Engenharia Civil", "y": 2020, "h": 3}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Estabilizador iônico de solos ISS 2500", "by": "IEPI · CIP CD La Libertad", "y": 2021, "h": 2}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Sistemas Tensar em aplicações de mineração", "by": "Tensar", "y": 2022, "h": 1.5}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Alternativa de melhoramento de solo", "by": "GEMSIG USIL", "y": 2021, "h": 1}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Estacas de grande deslocamento", "by": "GEMSIG USIL", "y": 2021, "h": 1}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "II Semana de Conferências Virtuais de Geoengenharia", "by": "SPEG · ISRM", "y": 2021, "h": null}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "III Ciclo de Conferências de Geomecânica: túneis e fundações profundas", "by": "Universidad de Valparaíso · Chile", "y": 2021, "h": null}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Estudo de mecânica dos solos para edificações", "by": "Gerdau · Siderperu", "y": 2022, "h": null}, {"g": "Geotecnia e mecânica de solos e rochas", "t": "Consolidação, estabilização e impermeabilização em túneis e mineração", "by": "Sika", "y": 2021, "h": null}, {"g": "Pavimentação", "t": "Misturas asfálticas: conceituação, materiais e dosagem", "by": "Enap · EV.G g68J15822288Va9O", "y": 2025, "h": 30}, {"g": "Pavimentação", "t": "Lógicas de dimensionamento mecanístico-empírico de pavimentos", "by": "IPR · DNIT", "y": 2024, "h": 12}, {"g": "Pavimentação", "t": "Microrrevestimento asfáltico a frio e uso de RAP em misturas asfálticas a frio", "by": "IPOS · Instituto de Especialização", "y": 2024, "h": 3}, {"g": "Pavimentação", "t": "Tecnologia de misturas asfálticas", "by": "IEPI", "y": 2020, "h": 30}, {"g": "Pavimentação", "t": "Avaliação estrutural de pavimentos flexíveis por retroanálise", "by": "IEPI", "y": 2020, "h": 20}, {"g": "Pavimentação", "t": "Projeto e avaliação de pavimentos novos pelo método AASHTO-93", "by": "Instituto Venezolano del Asfalto (INVEAS)", "y": 2009, "h": 20}, {"g": "Pavimentação", "t": "II Seminário Internacional: reciclagem, micropavimentos e IRI", "by": "", "y": 2020, "h": 4}, {"g": "Pavimentação", "t": "Novos critérios de dosagem de misturas asfálticas a quente e pavimentos perpétuos", "by": "CIP CD Lima · Capítulo de Engenharia Civil", "y": 2020, "h": 4}, {"g": "Pavimentação", "t": "Alternativas para melhorar, estabilizar e reciclar pavimentos", "by": "Capítulo de Engenharia Civil", "y": 2020, "h": 3}, {"g": "Pavimentação", "t": "Projeto e construção de slurry seal e micropavimento asfáltico a frio", "by": "Capítulo de Engenharia Civil", "y": 2020, "h": 3}, {"g": "Projeto viário, drenagem e CAD", "t": "Sistemas de drenagem pluvial urbana sustentável", "by": "Consorcio Drenaje Pluvial Urbano · PNSU Peru", "y": 2025, "h": 2}, {"g": "Projeto viário, drenagem e CAD", "t": "Conceitos básicos de hidrologia e drenagem para projetos rodoviários", "by": "Enap · EV.G Sv8m9032288lxDS", "y": 2023, "h": 30}, {"g": "Projeto viário, drenagem e CAD", "t": "Elaboração de expedientes técnicos para obras rodoviárias", "by": "CIP CD Huánuco · CIACEP", "y": 2021, "h": 60}, {"g": "Projeto viário, drenagem e CAD", "t": "Segurança e sinalização viária", "by": "CIP CD Huánuco · CIACEP", "y": 2021, "h": 60}, {"g": "Projeto viário, drenagem e CAD", "t": "I Congresso Nacional de Geomática, Infraestrutura Viária e Transporte", "by": "AGEVIT Peru", "y": 2021, "h": 48}, {"g": "Projeto viário, drenagem e CAD", "t": "AutoCAD básico", "by": "Planocad Brito · Venezuela", "y": 2010, "h": 32}, {"g": "Projeto viário, drenagem e CAD", "t": "Projeto geométrico de obras viárias com AutoCAD Civil 3D", "by": "IEPI", "y": 2020, "h": 30}, {"g": "Projeto viário, drenagem e CAD", "t": "AutoCAD Land: modelagem de terrenos, terraplenagem e projeto geométrico", "by": "Planocad Brito · Venezuela", "y": 2007, "h": 30}, {"g": "Projeto viário, drenagem e CAD", "t": "Civil 3D: superfícies, alinhamentos, perfis, seções e movimento de terra", "by": "Planocad Brito · Venezuela", "y": 2017, "h": 24}, {"g": "Projeto viário, drenagem e CAD", "t": "AutoCAD", "by": "IUT Caripito · Venezuela", "y": 2008, "h": 16}, {"g": "Projeto viário, drenagem e CAD", "t": "BIM Infraestrutura: projeto automatizado de rodovias", "by": "CIP · IEPI", "y": 2020, "h": 2}, {"g": "Projeto viário, drenagem e CAD", "t": "INFRAWEEK Brasil e Latinoamérica (3 jornadas)", "by": "Bentley Institute", "y": 2021, "h": null}, {"g": "Conservação e gestão viária", "t": "Manutenção rotineira de caminhos vicinais e departamentais", "by": "Grupo INSUR · CIP CD Huánuco", "y": 2020, "h": 120}, {"g": "Conservação e gestão viária", "t": "Gestão e administração viária", "by": "CIACEP", "y": 2021, "h": 40}, {"g": "Conservação e gestão viária", "t": "Debate digital: novas tecnologias aplicadas à conservação viária", "by": "Asociación Española de la Carretera", "y": 2021, "h": 2.5}, {"g": "BIM e construção digital", "t": "Coordenação BIM de projetos com Autodesk Navisworks", "by": "IEPI", "y": 2021, "h": 30}, {"g": "BIM e construção digital", "t": "Revit Arquitetura", "by": "Planocad Brito · Venezuela", "y": 2017, "h": 24}, {"g": "BIM e construção digital", "t": "2º Seminário Construção Digital BIM", "by": "DER-MG", "y": 2025, "h": 8}, {"g": "BIM e construção digital", "t": "Revit: primeiros passos", "by": "CIP CD Lima", "y": 2021, "h": 7}, {"g": "BIM e construção digital", "t": "Gestão da informação usando modelos BIM", "by": "CIP CD Lima", "y": 2021, "h": 6}, {"g": "BIM e construção digital", "t": "Entregáveis de coordenação BIM", "by": "CIP CD Lima", "y": 2021, "h": 3}, {"g": "BIM e construção digital", "t": "Modelagem e coordenação BIM de edifícios hospitalares", "by": "CIP CD Lima", "y": 2021, "h": 3}, {"g": "BIM e construção digital", "t": "Modelagem e coordenação de instalações", "by": "CIP CD Lima", "y": 2020, "h": 3}, {"g": "BIM e construção digital", "t": "Cômputos métricos com Autodesk Revit", "by": "DataLaing · Venezuela", "y": 2017, "h": 2}, {"g": "BIM e construção digital", "t": "BIM 5D: medições em BIM a partir de arquivos IFC", "by": "Udemy · <a href=\"https://ude.my/UC-2849592c-4851-4493-ad8a-f5955ed62cf6\">verificar certificado<\/a>", "y": 2025, "h": 2}, {"g": "BIM e construção digital", "t": "Autodesk Construction Cloud (ACC) BIM Management", "by": "Udemy · <a href=\"https://ude.my/UC-f53c9c3e-fd3a-410a-a0ba-d95fde7640aa\">verificar certificado<\/a>", "y": 2025, "h": 2}, {"g": "BIM e construção digital", "t": "Introdução à metodologia BIM", "by": "Planbim · CORFO · BID (Chile)", "y": 2021, "h": null}, {"g": "Custos, contratos e fiscalização de obras", "t": "Orçamento de obras", "by": "Crea-PR · PRo-crea", "y": 2025, "h": 8}, {"g": "Custos, contratos e fiscalização de obras", "t": "MS Project para gerenciamento de obras", "by": "Crea-PR · PRo-crea", "y": 2025, "h": 8}, {"g": "Custos, contratos e fiscalização de obras", "t": "Introdução à orçamentação de obras rodoviárias", "by": "Enap · EV.G BhrE8520159rmIE", "y": 2023, "h": 40}, {"g": "Custos, contratos e fiscalização de obras", "t": "Fiscalização de projetos e obras de engenharia", "by": "Enap · EV.G El3b12522394FRb6", "y": 2024, "h": 40}, {"g": "Custos, contratos e fiscalização de obras", "t": "Análise de preços unitários", "by": "INCE · Venezuela", "y": 2007, "h": 150}, {"g": "Custos, contratos e fiscalização de obras", "t": "Valorização, recepção e liquidação de obras", "by": "CIP CD Huancavelica", "y": 2020, "h": 90}, {"g": "Custos, contratos e fiscalização de obras", "t": "Contratações do Estado aplicadas a obras públicas", "by": "IEPI", "y": 2021, "h": 30}, {"g": "Custos, contratos e fiscalização de obras", "t": "Custos e orçamentos com S10", "by": "IEPI", "y": 2020, "h": 30}, {"g": "Custos, contratos e fiscalização de obras", "t": "Planejamento e programação de projetos com MS Project", "by": "IEPI", "y": 2021, "h": 30}, {"g": "Custos, contratos e fiscalização de obras", "t": "Lulo Win: orçamentos, medições e cronogramas", "by": "IUT Caripito · Venezuela", "y": 2007, "h": 24}, {"g": "Custos, contratos e fiscalização de obras", "t": "Gerência de projetos com enfoque PMI", "by": "CIP · IEPI", "y": 2020, "h": 4}, {"g": "Custos, contratos e fiscalização de obras", "t": "Modificações ao Regulamento da Lei de Contratações do Estado (DS 234-2022-EF)", "by": "OSCE · Peru", "y": 2022, "h": 1.5}, {"g": "Custos, contratos e fiscalização de obras", "t": "Expediente técnico para edificações", "by": "Gerdau · Siderperu", "y": 2021, "h": null}, {"g": "Estruturas e edificações", "t": "I Jornadas Nacionais de Engenharia Civil e Arquitetura", "by": "Servicios Profesionales Lynca · Venezuela", "y": 2014, "h": 18}, {"g": "Estruturas e edificações", "t": "Projeto de galpões", "by": "Colegio de Ingenieros de Venezuela · Ciudad Guayana", "y": 2013, "h": 15}, {"g": "Estruturas e edificações", "t": "I Jornada da Sismicidade como Risco Físico-Natural", "by": "IUT Caripito · Venezuela", "y": 2006, "h": 9}, {"g": "Estruturas e edificações", "t": "Edificações com muros estruturais de concreto armado: lições do sismo do Chile 2010", "by": "SIDETUR · Venezuela", "y": 2011, "h": null}, {"g": "Estruturas e edificações", "t": "Diagnóstico, reabilitação e manutenção de pontes ferroviárias e viárias de aço e mistas", "by": "AIMM · Venezuela", "y": 2020, "h": null}, {"g": "Estruturas e edificações", "t": "IV Congresso de Estruturas de Aço: projeto e gestão na Indústria 4.0", "by": "AIMM · Venezuela", "y": 2020, "h": null}, {"g": "Segurança do trabalho e qualidade", "t": "Protocolos sanitários e IPERC para prevenção da COVID-19 em obras", "by": "Kaizen · TQI", "y": 2020, "h": 30}, {"g": "Segurança do trabalho e qualidade", "t": "Prevenção de riscos laborais", "by": "Ministerio de Trabajo · Peru", "y": 2021, "h": 8}, {"g": "Segurança do trabalho e qualidade", "t": "5S: ordem e limpeza", "by": "CIP · Capítulo de Engenharia Química", "y": 2021, "h": 6}, {"g": "Segurança do trabalho e qualidade", "t": "Garantia metrológica, rastreabilidade e Vocabulário Internacional de Metrologia", "by": "INACAL · Peru", "y": 2022, "h": null}, {"g": "Outros", "t": "Word, Excel e PowerPoint básico (3 cursos)", "by": "", "y": 2021, "h": 30}, {"g": "Outros", "t": "I Jornadas Tecnológicas Orientales", "by": "PDVSA · IUT Caripito", "y": 2007, "h": 16}, {"g": "Outros", "t": "Formulação de planos de tese", "by": "GE IVIA · UNI", "y": 2022, "h": 12}]</script>
+<script>
+(function(){
+  /* ---------- cursos ---------- */
+  var data=[];
+  try{data=JSON.parse(document.getElementById('courses-data').textContent);}catch(e){}
+  var fmt=function(h){if(h==null)return '—';var i=Math.floor(h),f=Math.round((h-i)*10);var s=String(i).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return f?s+','+f:s;};
+  var groups={};
+  data.forEach(function(r){var g=groups[r.g]||(groups[r.g]={n:0,h:0});g.n++;g.h+=r.h||0;});
+  var names=Object.keys(groups).sort(function(a,b){return groups[b].h-groups[a].h;});
+  var max=Math.max.apply(null,names.map(function(n){return groups[n].h;}));
+  var total=data.reduce(function(s,r){return s+(r.h||0);},0);
+  var bars=document.getElementById('bars'), list=document.getElementById('clist'), q=document.getElementById('q'), count=document.getElementById('count');
+  var sel=null;
+  function mk(name,label,n,h,w,cls){
+    var b=document.createElement('button');b.type='button';b.className='bar'+(cls?' '+cls:'');b.dataset.g=name||'';
+    b.innerHTML='<span class="nm"></span><span class="hv"></span><span class="tr"><i></i></span>';
+    b.querySelector('.nm').textContent=label;
+    b.querySelector('.hv').textContent=n+' · '+fmt(h)+' h';
+    b.querySelector('i').style.width=w+'%';
+    b.addEventListener('click',function(){sel=name;render();});
+    bars.appendChild(b);
+  }
+  mk(null,'Todas',data.length,total,100,'all');
+  names.forEach(function(n){mk(n,n,groups[n].n,groups[n].h,groups[n].h/max*100);});
+  function norm(s){return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+  function render(){
+    Array.prototype.forEach.call(bars.children,function(b){b.setAttribute('aria-pressed',String((b.dataset.g||null)===sel));});
+    var term=norm(q.value.trim());
+    var rows=data.filter(function(r){
+      if(sel&&r.g!==sel)return false;
+      if(!term)return true;
+      return norm(r.t+' '+r.by.replace(/<[^>]+>/g,'')+' '+r.g+' '+r.y).indexOf(term)>-1;
+    }).sort(function(a,b){return (b.h||0)-(a.h||0)||b.y-a.y;});
+    var hs=rows.reduce(function(s,r){return s+(r.h||0);},0);
+    count.textContent=rows.length+' cursos · '+fmt(hs)+' h';
+    if(!rows.length){list.innerHTML='<li class="empty">Nenhum curso com esse termo. Tente outra palavra ou escolha "Todas".</li>';return;}
+    list.innerHTML=rows.map(function(r){
+      return '<li><div><span class="t">'+r.t+'</span>'+(r.by?'<span class="by">'+r.by+'</span>':'')+(sel?'':'<span class="g">'+r.g+'</span>')+'</div><span class="y">'+r.y+'</span><span class="h">'+fmt(r.h)+(r.h!=null?' h':'')+'</span></li>';
+    }).join('');
+  }
+  q.addEventListener('input',render);
+  render();
+
+
+  /* mapa: liga marcadores e lista */
+  var mks=document.querySelectorAll('.sa .mk'), sts=document.querySelectorAll('.st');
+  function hl(id){Array.prototype.forEach.call(mks,function(m){m.classList.toggle('on',m.getAttribute('data-s')===id);});Array.prototype.forEach.call(sts,function(li){li.classList.toggle('on',li.getAttribute('data-s')===id);});}
+  Array.prototype.forEach.call(mks,function(m){var id=m.getAttribute('data-s');m.addEventListener('mouseenter',function(){hl(id);});m.addEventListener('focus',function(){hl(id);});m.addEventListener('click',function(){hl(id);});});
+  Array.prototype.forEach.call(sts,function(li){var id=li.getAttribute('data-s');li.addEventListener('mouseenter',function(){hl(id);});li.addEventListener('click',function(){hl(id);});});
+  /* ---------- eixo da carreira ---------- */
+  var cv=document.getElementById('axis'); if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var P=[[0,.66],[.1,.6],[.22,.74],[.36,.5],[.5,.6],[.64,.38],[.78,.52],[.9,.36],[1,.42]];
+  var Y0=2008,Y1=2026;
+  var marks={2008:'VENEZUELA',2017:'PERU',2024:'BRASIL',2026:'HOJE'};
+  var pts=[],len=[],W=0,H=0;
+  function cr(p0,p1,p2,p3,t){var t2=t*t,t3=t2*t;return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3);}
+  function build(){
+    var r=cv.getBoundingClientRect();W=r.width;H=r.height;var d=window.devicePixelRatio||1;
+    cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
+    pts=[];len=[0];
+    var padX=-20, padTop=46, padBot=40;
+    for(var i=0;i<P.length-1;i++){
+      var a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],e=P[Math.min(P.length-1,i+2)];
+      for(var s=0;s<40;s++){var t=s/40;pts.push([padX+(W-2*padX)*cr(a[0],b[0],c[0],e[0],t),padTop+(H-padTop-padBot)*cr(a[1],b[1],c[1],e[1],t)]);}
+    }
+    var l=P[P.length-1];pts.push([padX+(W-2*padX)*l[0],padTop+(H-padTop-padBot)*l[1]]);
+    for(var j=1;j<pts.length;j++){len.push(len[j-1]+Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]));}
+  }
+  function at(L){var i=1;while(i<len.length-1&&len[i]<L)i++;var t=(L-len[i-1])/((len[i]-len[i-1])||1);var a=pts[i-1],b=pts[i];var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;var dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;return {x:x,y:y,nx:-dy/m,ny:dx/m};}
+  function path(L,off){ctx.beginPath();var n=0;for(var i=0;i<pts.length&&len[i]<=L;i++){var q=at(len[i]);var x=q.x+q.nx*off,y=q.y+q.ny*off;if(n++)ctx.lineTo(x,y);else ctx.moveTo(x,y);}var e=at(L);ctx.lineTo(e.x+e.nx*off,e.y+e.ny*off);}
+  function draw(prog){
+    ctx.clearRect(0,0,W,H);
+    var total=len[len.length-1], L=total*prog, half=W<600?10:13;
+    // pista
+    ctx.lineJoin='round';ctx.lineCap='butt';
+    path(L,0);ctx.strokeStyle='#1d2528';ctx.lineWidth=half*2;ctx.stroke();
+    path(L,-half);ctx.strokeStyle='#56645f';ctx.lineWidth=1.4;ctx.stroke();
+    path(L,half);ctx.stroke();
+    path(L,0);ctx.strokeStyle='#f2b705';ctx.lineWidth=2;ctx.setLineDash([10,9]);ctx.stroke();ctx.setLineDash([]);
+    // estacas
+    var a0=total*.07,a1=total*.95, step=W<600?3:(W<900?2:1);
+    for(var y=Y0;y<=Y1;y++){
+      var Ly=a0+(a1-a0)*(y-Y0)/(Y1-Y0); if(Ly>L)break;
+      var p=at(Ly), big=!!marks[y], tk=big?half+16:half+6;
+      ctx.beginPath();ctx.moveTo(p.x-p.nx*tk,p.y-p.ny*tk);ctx.lineTo(p.x+p.nx*tk,p.y+p.ny*tk);
+      ctx.strokeStyle=big?'#f2b705':'#8d9894';ctx.lineWidth=big?2:1;ctx.stroke();
+      var up=(y%2===0), lx=p.x-p.nx*(tk+6)*(up?1:-1), ly=p.y-p.ny*(tk+6)*(up?1:-1);
+      ctx.textAlign='center';
+      if(big){
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.PI/4);ctx.fillStyle='#f2b705';ctx.fillRect(-5,-5,10,10);ctx.restore();
+        var bx=p.x-p.nx*(tk+10), by=p.y-p.ny*(tk+10);
+        ctx.font='700 '+(W<600?15:19)+'px "Barlow Condensed", Arial Narrow, sans-serif';var mw=ctx.measureText(marks[y]).width/2+4;bx=Math.max(mw,Math.min(W-mw,bx));
+        ctx.fillStyle='#e9ece8';ctx.font='700 '+(W<600?15:19)+'px "Barlow Condensed", Arial Narrow, sans-serif';ctx.textBaseline='bottom';ctx.fillText(marks[y],bx,by-14);
+        ctx.fillStyle='#f2b705';ctx.font='500 11px "JetBrains Mono", monospace';ctx.fillText(y+'+000',bx,by-1);
+      } else if((y-Y0)%step===0){
+        ctx.fillStyle='#8d9894';ctx.font='500 10.5px "JetBrains Mono", monospace';ctx.textBaseline=up?'bottom':'top';ctx.fillText(String(y),lx,ly);
+      }
+    }
+  }
+  var raf=null;
+  function start(anim){
+    build(); if(raf)cancelAnimationFrame(raf);
+    if(!anim||reduce){draw(1);return;}
+    var t0=null,D=1900;
+    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D);var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;draw(e);if(k<1)raf=requestAnimationFrame(step);}
+    raf=requestAnimationFrame(step);
+  }
+  var done=false;
+  function finish(){done=true;build();draw(1);}
+  if(reduce){finish();}
+  else{
+    build();
+    var t0=null,D=1900;
+    var step=function(ts){if(done)return;if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D);var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;draw(e);if(k<1)raf=requestAnimationFrame(step);else done=true;};
+    raf=requestAnimationFrame(step);
+    setTimeout(function(){if(!done)finish();},3000);
+  }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){if(done)draw(1);});}
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){start(false);},120);});
+})();
+</script>
+</body>
+</html>
